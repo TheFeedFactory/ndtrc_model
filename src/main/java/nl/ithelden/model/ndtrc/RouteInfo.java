@@ -299,6 +299,8 @@ public class RouteInfo {
      *
      * <h4>Cross-References</h4>
      * <ul>
+     *   <li><strong>externalId</strong> - Optional id of the POI in the system it was imported from, prefixed
+     *       with that system (e.g. "routemaker_poi_924465"), so a site can link to one POI of a route</li>
      *   <li><strong>locationItem</strong> - Optional reference to an existing Location in FeedFactory.
      *       Only populated when this POI corresponds to a known location in the system, providing
      *       a cross-reference for additional location data</li>
@@ -312,6 +314,7 @@ public class RouteInfo {
         private Location location;                      // General location reference (empty if not registered in FF)
 
         // POI identification
+        private String externalId;                      // The POI's id in its source, e.g. "routemaker_poi_924465"
         private String label;                           // Short text for display on map icon
         private String icon;                            // Font Awesome icon name (e.g., "museum", "restaurant", "park")
         private PoiCategory category;                   // Category determines POI type and default icon
@@ -356,6 +359,14 @@ public class RouteInfo {
 
         public void setLocation(Location location) {
             this.location = location;
+        }
+
+        public String getExternalId() {
+            return externalId;
+        }
+
+        public void setExternalId(String externalId) {
+            this.externalId = externalId;
         }
 
         public String getLabel() {
@@ -421,6 +432,7 @@ public class RouteInfo {
                     .add("durationInMinutesFromStart", durationInMinutesFromStart)
                     .add("coordinate", coordinate)
                     .add("location", location)
+                    .add("externalId", externalId)
                     .add("label", label)
                     .add("icon", icon)
                     .add("category", category)

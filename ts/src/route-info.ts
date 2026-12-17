@@ -76,6 +76,7 @@ export const PoiSchema = z
     durationInMinutesFromStart: z.number().int().optional(),
     coordinate: LatLngSchema.optional(),
     location: LocationRefSchema.optional(),
+    externalId: z.string().optional(),
     label: z.string().optional(),
     icon: z.string().optional(),
     category: PoiCategorySchema.optional(),

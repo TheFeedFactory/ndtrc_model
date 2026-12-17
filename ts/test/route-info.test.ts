@@ -5,6 +5,7 @@ import {
   RouteDifficultySchema,
   SurfaceTypeSchema,
   PoiCategorySchema,
+  PoiSchema,
 } from "../src/index.js";
 
 describe("RouteTypeSchema", () => {
@@ -74,5 +75,15 @@ describe("RouteInfoSchema", () => {
   it("preserves unknown keys", () => {
     const result = RouteInfoSchema.parse({ extra: true });
     expect((result as Record<string, unknown>).extra).toBe(true);
+  });
+});
+
+describe("PoiSchema", () => {
+  it("accepts an external id, such as the Routemaker id route-feeds sends", () => {
+    expect(PoiSchema.parse({ externalId: "routemaker_poi_924465", label: "F85" }).externalId).toBe("routemaker_poi_924465");
+  });
+
+  it("refuses an external id that is not a string", () => {
+    expect(PoiSchema.safeParse({ externalId: 924465 }).success).toBe(false);
   });
 });
